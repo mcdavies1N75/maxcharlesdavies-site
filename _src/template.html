@@ -241,6 +241,12 @@ a.w:hover{color:var(--accent);text-decoration:underline}
 .lcard p.d{margin:0}
 .lcard .cat{font-size:var(--step--1);letter-spacing:.08em;text-transform:uppercase;font-weight:600;text-decoration:none;color:var(--accent)}
 .lcard .cat:hover{text-decoration:underline}
+.lvl{display:flex;align-items:center;gap:.6rem;font-size:var(--step--1);color:var(--ink);margin:0}
+.lvl .bars{display:inline-flex;gap:3px;flex:none}
+.lvl .bars i{display:block;width:6px;height:14px;border-radius:1px;background:var(--rule)}
+.lvl .bars i.on{background:var(--accent)}
+.lvl b{font-weight:600}
+.pby{font-size:var(--step--1);color:var(--ink);margin:0;font-weight:500}
 .lcard .norec{font-size:var(--step--1);color:var(--muted);margin:0;font-style:italic}
 .listen-intro{max-width:40rem;margin:0 0 1.5rem}
 .routes{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:2.25rem;font-size:var(--step--1)}
@@ -843,11 +849,21 @@ const MEDIA = (function(){
   const picks = g.dataset.works.split(' ').map(p => { const i = p.lastIndexOf(':'); return [decodeURIComponent(p.slice(0, i)), p.slice(i + 1)]; });
   g.innerHTML = picks.map(([cat, id]) => [cat, WORKS.find(w => w.id === id)]).filter(x => x[1]).map(([cat, w]) => {
     const pl = MEDIA.player(w);
+    const LN = ['', 'Accessible', 'Intermediate', 'Advanced', 'Professional'];
+    const WHO = ['', 'schools, beginners and congregations', 'good community ensembles', 'strong amateur and youth performers', 'conservatoire-level performers'];
+    let lv = '';
+    if (Array.isArray(w.level)) {
+      const [lo, hi] = w.level;
+      const name = lo === hi ? LN[lo] : LN[lo] + ' to ' + LN[hi].toLowerCase();
+      lv = `<p class="lvl" title="Difficulty: ${name} (level ${lo === hi ? lo : lo + '–' + hi} of 4)"><span class="bars" aria-hidden="true">${[1,2,3,4].map(n => `<i${n >= lo && n <= hi ? ' class="on"' : ''}></i>`).join('')}</span><span>${lo === hi ? 'For ' + WHO[lo] + ' and professionals' : 'From ' + WHO[lo] + ' to professionals'}${w.levelNote ? '; ' + esc(w.levelNote) : ''}</span></p>`;
+    }
+    if (w.performedBy) lv = `<p class="pby">Performed by ${esc(w.performedBy)}</p>` + lv;
     return `
     <article class="lcard">
       <a class="cat" href="works.html?cat=${encodeURIComponent(cat)}#top">${esc(cat)} →</a>
       <h3><a href="#${w.id}" data-work>${esc(w.title)}</a></h3>
       <p class="meta">${esc(w.year)}${w.dur ? ' · ' + esc(w.dur) : ''}${w.perfs.length ? ' · ' + w.perfs.length + (w.perfs.length === 1 ? ' performance' : ' performances') : ''}${w.plain && w.plain[0] ? '<br>' + esc(w.plain[0]) : ''}</p>
+      ${lv}
       ${w.desc ? `<p class="d">${esc(w.desc)}</p>` : ''}
       ${pl || '<p class="norec">No recording online yet. Ask me for a perusal score.</p>'}
       ${MEDIA.enquiry(w)}
