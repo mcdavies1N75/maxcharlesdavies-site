@@ -83,7 +83,7 @@ em,i{font-style:italic}
 .hero h1{font-size:var(--step-3);font-weight:400;letter-spacing:-.01em}
 .hero h1 span{display:block;font-family:var(--font-body);font-size:var(--step--1);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;font-weight:500}
 .thesis{font-family:var(--font-display);font-style:italic;font-size:var(--step-1);max-width:34ch;margin:1.2rem 0 0;line-height:1.35}
-.stave-block{margin-top:clamp(2rem,4vw,3rem)}
+.stave-block{margin:clamp(2rem,4vw,3rem) 0 clamp(2rem,4vw,3rem)}
 .stave{width:100%;height:auto;display:block;color:var(--ink)}
 .stave .line{stroke:var(--ink);stroke-width:1}
 .stave .bar{stroke:var(--ink);stroke-width:1.2}
@@ -101,7 +101,8 @@ em,i{font-style:italic}
 .stave .note.on .head{stroke:var(--accent);fill:var(--accent)}
 .stave .note.on .lbl{fill:var(--accent)}
 @media (prefers-reduced-motion: no-preference){
-  #stave .note{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 45ms + 150ms)}
+  #stave:not(.in) .note{opacity:0}
+  #stave.in .note{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 45ms + 150ms)}
   @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 }
 .upcoming{border-left:3px solid var(--accent);background:rgba(42,79,134,.06);padding:1.1rem 1.4rem 1.2rem;margin:0 0 2.25rem;border-radius:0 6px 6px 0}
@@ -219,6 +220,32 @@ a.w:hover{color:var(--accent);text-decoration:underline}
 .work .ph li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.75rem}
 .work .ph .dt{font-variant-numeric:tabular-nums;color:var(--muted)}
 .work.flash summary{background:var(--accent-soft)}
+.player{display:grid;gap:.5rem}
+.facade{font:inherit;font-size:var(--step--1);font-weight:500;display:inline-flex;align-items:center;gap:.5rem;color:var(--paper);background:var(--accent);border:0;border-radius:999px;padding:.45rem 1rem;cursor:pointer;justify-self:start}
+.facade:hover{background:var(--ink)}
+.facade svg{width:.75em;height:.75em;fill:currentColor}
+.player iframe{width:100%;border:0;border-radius:6px;background:var(--accent-soft)}
+.player iframe.video{aspect-ratio:16/9;height:auto}
+.player .via{font-size:.78rem;color:var(--muted)}
+.enq{display:flex;flex-wrap:wrap;gap:.5rem;font-size:var(--step--1)}
+.enq a{text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:.2rem .75rem;color:var(--ink)}
+.enq a:hover{border-color:var(--accent);color:var(--accent)}
+.listen-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
+@media (min-width:760px){.listen-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 2.5rem}}
+.lcard{display:grid;gap:.6rem;align-content:start;padding:1.25rem 0 0;border-top:1px solid var(--rule)}
+.lcard h3{margin:0;font-family:var(--font-body);font-style:italic;font-weight:400;font-size:1.25rem}
+.lcard h3 a{text-decoration:none;color:var(--ink)}
+.lcard h3 a:hover{color:var(--accent)}
+.lcard .meta{font-size:var(--step--1);color:var(--muted);margin:0}
+.lcard p.d{margin:0}
+.lcard .cat{font-size:var(--step--1);letter-spacing:.08em;text-transform:uppercase;font-weight:600;text-decoration:none;color:var(--accent)}
+.lcard .cat:hover{text-decoration:underline}
+.lcard .norec{font-size:var(--step--1);color:var(--muted);margin:0;font-style:italic}
+.listen-intro{max-width:40rem;margin:0 0 1.5rem}
+.routes{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:2.25rem;font-size:var(--step--1)}
+.routes span{margin-right:.4rem;color:var(--muted)}
+.routes a{text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:.3rem .85rem}
+.routes a:hover{border-color:var(--ink)}
 @media (max-width:640px){
   .work summary{grid-template-columns:3.4rem minmax(0,1fr) auto;gap:.6rem}
   .work .badges .badge{display:none}
@@ -254,12 +281,14 @@ a.w:hover{color:var(--accent);text-decoration:underline}
 .social{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
 footer{padding:2rem 0 3rem;color:var(--muted);font-size:var(--step--1)}
 </style>
+<script data-goatcounter="https://maxcharlesdavies.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">Max Charles Davies</a>
     <nav aria-label="Sections">
+      <a href="#listen">Listen</a>
       <a href="#about">About</a>
       <a href="#research">Research</a>
       <a href="#your-name">Your name</a>
@@ -277,16 +306,6 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:var(--step--1)}
       <h1><span>Composer</span>Max Charles Davies</h1>
       <p class="thesis">Making music from material already present in things: in names, words, places and texts.</p>
 
-      <div class="stave-block">
-        <svg class="stave" id="stave" role="img" aria-labelledby="stave-title" viewBox="0 0 1000 170" preserveAspectRatio="xMinYMid meet">
-          <title id="stave-title">The letters of Max Charles Davies mapped to notes on a treble stave: E A F-sharp; C B A D A E E-flat; D A E B E E-flat.</title>
-        </svg>
-        <div class="stave-caption">
-          <button class="btn" id="play" type="button" aria-describedby="stave-title"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg><span>Play my name</span></button>
-          <span>The letters of my name, mapped to musical pitches. Many of my pieces begin this way, with words connected to the piece turned into notes and developed from there.<a class="name-cta" href="#your-name">See how it works, and try it with your name <span aria-hidden="true">→</span></a></span>
-        </div>
-      </div>
-
       <dl class="glance" aria-label="At a glance">
         <div><dt>I write</dt><dd>Chamber, orchestral and choral music, including music for the liturgy, as well as opera, music theatre and electronic work. Some pieces extend live performance with technology that I conceive as part of the composition and develop with collaborators.</dd></div>
         <div><dt>I perform</dt><dd>As a pianist, cellist, singer and jazz keyboardist, and as a conductor of orchestras and choirs.</dd></div>
@@ -295,6 +314,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:var(--step--1)}
       </dl>
 
       <div class="hero-links">
+        <a href="#listen">Start listening</a>
         <a href="#works">Catalogue of works</a>
         <a href="https://soundcloud.com/maxcharlesdavies">SoundCloud</a>
         <a href="https://www.youtube.com/channel/UC4nZxHoLiSUB2CgHkG1vsGg">YouTube</a>
@@ -302,6 +322,15 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:var(--step--1)}
       </div>
     </div>
   </div>
+
+  <section id="listen">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Listen</span><h2>A piece for each kind of ensemble</h2></div>
+      <p class="listen-intro">A starting point for each kind of ensemble, chosen from the pieces that have been performed most often. Follow the category name to see everything I've written for those forces.</p>
+      <div class="listen-grid" id="listen-grid" data-works="Orchestral:wtiny-symphony Choral:wcome-holy-spirit Chamber:wpanorama Large%20ensemble:wtiny-octet Solo:wseclusion-secret-garden Keyboard:wmanhattan-circus Opera%20%26%20music%20theatre:wbrunch Multidisciplinary:wconcerto-for-augmented-piano-and-small-orchestra Electronic%20%26%20media:wmusic-for-a-nostalgic-montage"></div>
+      <p class="routes"><a href="works.html#top">Browse the full catalogue</a></p>
+    </div>
+  </section>
 
   <section id="about">
     <div class="wrap">
@@ -339,6 +368,16 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:var(--step--1)}
     <div class="wrap">
       <div class="sec-head"><span class="kicker">Research through composition</span><h2>Four threads run through my work</h2></div>
       <p class="research-intro">These threads began in my Masters and doctoral research at Cardiff University, which asked how pre-composed processes and intuitive, improvised choices could work together. That question still drives my work.</p>
+      <div class="stave-block">
+        <svg class="stave" id="stave" role="img" aria-labelledby="stave-title" viewBox="0 0 1000 170" preserveAspectRatio="xMinYMid meet">
+          <title id="stave-title">The letters of Max Charles Davies mapped to notes on a treble stave: E A F-sharp; C B A D A E E-flat; D A E B E E-flat.</title>
+        </svg>
+        <div class="stave-caption">
+          <button class="btn" id="play" type="button" aria-describedby="stave-title"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg><span>Play my name</span></button>
+          <span>The letters of my name, mapped to musical pitches. Many of my pieces begin this way, with words connected to the piece turned into notes and developed from there.<a class="name-cta" href="#your-name">See how it works, and try it with your name <span aria-hidden="true">→</span></a></span>
+        </div>
+      </div>
+
       <figure class="photo">
         <img src="img/during-1600.jpg" srcset="img/during-800.jpg 800w, img/during-1600.jpg 1600w" sizes="(max-width: 1120px) 100vw, 1040px" width="1600" height="720" alt="Max Charles Davies playing a white grand piano with a painted landscape projected onto its lid, surrounded by an orchestra and conductor in a darkened hall" loading="lazy">
         <figcaption>Performing my <i>Concerto for Augmented Piano and Orchestra</i> with Roath Chamber Orchestra, conducted by James Grindle, with visuals by Rahil Al Jassasi. Urban Crofters, Cardiff, March 2025. Photo: Keith Bloggs</figcaption>
@@ -494,7 +533,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:var(--step--1)}
   <section id="contact">
     <div class="wrap contact">
       <div class="sec-head"><span class="kicker">Contact</span><h2>Commissions, scores and research enquiries</h2></div>
-      <p class="mail"><a href="mailto:maxwell.davies@uwe.ac.uk">maxwell.davies@uwe.ac.uk</a></p>
+      <p class="mail"><a href="mailto:maxcharlesdavies@gmail.com">maxcharlesdavies@gmail.com</a></p>
       <div class="social">
         <a href="https://soundcloud.com/maxcharlesdavies">SoundCloud</a>
         <a href="https://www.youtube.com/channel/UC4nZxHoLiSUB2CgHkG1vsGg">YouTube</a>
@@ -504,7 +543,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:var(--step--1)}
     </div>
   </section>
 </main>
-<footer><div class="wrap">© 2026 Max Charles Davies · This site doesn't use cookies or tracking.</div></footer>
+<footer><div class="wrap">© 2026 Max Charles Davies · This site doesn't use cookies. Visits are counted anonymously with GoatCounter, which stores no personal data. Recordings load from SoundCloud, YouTube, Vimeo or Spotify only when you press play.</div></footer>
 
 <script>
 const WORKS = __WORKS__;
@@ -698,6 +737,13 @@ const NameMusic = (function(){
   return {MAP, PITCHES, I_OPTS, pretty, words, analyse, draw, play};
 })();
 
+/* Reveal the name stave when it scrolls into view */
+(function(){
+  const s = document.getElementById('stave'); if (!s) return;
+  if (!('IntersectionObserver' in window)) { s.classList.add('in'); return; }
+  const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { s.classList.add('in'); o.disconnect(); } }, {threshold: .4});
+  o.observe(s);
+})();
 /* Hero: my own name. X is a wild card: I chose F-sharp. */
 (function(){
   const svg = document.getElementById('stave');
@@ -752,6 +798,62 @@ const NameMusic = (function(){
   update(); carry();
 })();
 
+/* ---------- Recordings and enquiries ---------- */
+const CONTACT = 'maxcharlesdavies@gmail.com';
+const MEDIA = (function(){
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // An embeddable player for a recording link, or null if the site can't be embedded.
+  function embed(url){
+    let m;
+    if ((m = url.match(/youtu\.be\/([\w-]{6,})/) || url.match(/youtube\.com\/watch\?v=([\w-]{6,})/)))
+      return {src: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1`, video: true, via: 'YouTube'};
+    if ((m = url.match(/vimeo\.com\/(\d+)(#t=\d+s)?/)))
+      return {src: `https://player.vimeo.com/video/${m[1]}?autoplay=1${m[2] || ''}`, video: true, via: 'Vimeo'};
+    if ((m = url.match(/open\.spotify\.com\/track\/(\w+)/)))
+      return {src: `https://open.spotify.com/embed/track/${m[1]}`, h: 152, via: 'Spotify'};
+    if (/^https:\/\/soundcloud\.com\//.test(url))
+      return {src: `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&auto_play=true&visual=false&show_comments=false&color=%23284b7f`, h: 166, via: 'SoundCloud'};
+    return null;
+  }
+  // The first playable recording of a work, as a button that loads the player only when pressed.
+  function player(w){
+    const m = w.media.map(x => ({x, e: embed(x.url)})).find(o => o.e);
+    if (!m) return '';
+    return `<div class="player" data-src="${esc(m.e.src)}" data-h="${m.e.h || ''}" data-video="${m.e.video ? 1 : ''}" data-title="${esc(w.title)}"><button type="button" class="facade"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>Listen to <i>${esc(w.title)}</i></button><span class="via">Plays from ${m.e.via}</span></div>`;
+  }
+  function enquiry(w){
+    const s = t => encodeURIComponent(t);
+    return `<div class="enq"><a href="mailto:${CONTACT}?subject=${s('Perusal score request: ' + w.title)}&body=${s('Hello Max,\n\nI would like to see the score of ' + w.title + '.\n\nName:\nEnsemble or organisation:\n\nThank you.')}">Request a perusal score</a><a href="mailto:${CONTACT}?subject=${s('Performing ' + w.title)}&body=${s('Hello Max,\n\nI am interested in performing ' + w.title + '.\n\nName:\nEnsemble or organisation:\nPossible date and venue:\n\nThank you.')}">Ask about performing it</a></div>`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.facade'); if (!b) return;
+    const p = b.closest('.player'), f = document.createElement('iframe');
+    f.src = p.dataset.src; f.title = 'Recording of ' + p.dataset.title; f.loading = 'lazy';
+    f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    if (p.dataset.video) f.className = 'video'; else f.height = p.dataset.h;
+    b.replaceWith(f);
+  });
+  return {embed, player, enquiry, esc};
+})();
+
+/* ---------- Listen: a few pieces to start with ---------- */
+(function(){
+  const g = document.getElementById('listen-grid'); if (!g) return;
+  const esc = MEDIA.esc;
+  const picks = g.dataset.works.split(' ').map(p => { const i = p.lastIndexOf(':'); return [decodeURIComponent(p.slice(0, i)), p.slice(i + 1)]; });
+  g.innerHTML = picks.map(([cat, id]) => [cat, WORKS.find(w => w.id === id)]).filter(x => x[1]).map(([cat, w]) => {
+    const pl = MEDIA.player(w);
+    return `
+    <article class="lcard">
+      <a class="cat" href="works.html?cat=${encodeURIComponent(cat)}#top">${esc(cat)} →</a>
+      <h3><a href="#${w.id}" data-work>${esc(w.title)}</a></h3>
+      <p class="meta">${esc(w.year)}${w.dur ? ' · ' + esc(w.dur) : ''}${w.perfs.length ? ' · ' + w.perfs.length + (w.perfs.length === 1 ? ' performance' : ' performances') : ''}${w.plain && w.plain[0] ? '<br>' + esc(w.plain[0]) : ''}</p>
+      ${w.desc ? `<p class="d">${esc(w.desc)}</p>` : ''}
+      ${pl || '<p class="norec">No recording online yet. Ask me for a perusal score.</p>'}
+      ${MEDIA.enquiry(w)}
+    </article>`; }).join('');
+})();
+
 /* ---------- Works catalogue ---------- */
 (function(){
   const list = document.getElementById('list');
@@ -782,7 +884,9 @@ const NameMusic = (function(){
         <div class="body">
           ${w.desc ? `<p>${esc(w.desc)}</p>` : ''}
           ${w.forces.length ? `<ul class="forces">${w.forces.map((f, i) => `<li>${esc(f)}${w.plain && w.plain[i] ? `<span class="plain">${esc(w.plain[i])}</span>` : ''}</li>`).join('')}</ul>` : ''}
+          ${MEDIA.player(w)}
           ${(w.media.length || w.phd) ? `<div class="listen">${w.media.map(m => `<a href="${esc(m.url)}" rel="noopener">${esc(m.label)}</a>`).join('')}${w.phd ? `<a href="docs/phd-portfolio.pdf#page=${w.phd}">Score (doctoral portfolio)</a>` : ''}</div>` : ''}
+          ${MEDIA.enquiry(w)}
           ${w.perfs.length ? `<div class="ph"><h4>Performances</h4><ul>${w.perfs.map(p => `<li><span class="dt">${esc(p.date)}</span><span>${esc(p.text)}${srcLinks(p)}</span></li>`).join('')}</ul></div>` : ''}
         </div>
       </details>`).join('') || '<p class="empty">No works match. Try a different search or filter.</p>';
@@ -803,6 +907,8 @@ const NameMusic = (function(){
     });
     q.addEventListener('input', render);
     rec.addEventListener('change', render);
+    const pc = new URLSearchParams(location.search).get('cat');
+    if (pc && WORKS.some(w => w.cats.includes(pc))) cat = pc;
     chips(); render();
   }
 

@@ -11,7 +11,7 @@ head=t[:t.index('</head>')]
 header=cut(t,'<header class="top">','</header>')+'</header>'
 yn=cut(t,'  <section id="your-name">','  <section id="performances">')
 nm_js=cut(t,'/* ---------- Name to music','/* Hero: my own name')
-visitor_js=cut(t,"/* Visitor's name */",'/* ---------- Works catalogue')
+visitor_js=cut(t,"/* Visitor's name */",'/* ---------- Recordings and enquiries')
 footer=cut(t,'<footer>','</footer>')+'</footer>'
 CSS='''.cta-wrap{display:grid;gap:.6rem;justify-items:start;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--rule)}
 .cta{display:inline-flex;align-items:center;gap:.9rem;font-family:var(--font-display);font-size:var(--step-2);line-height:1.1;color:var(--paper);background:var(--accent);text-decoration:none;border-radius:999px;padding:1.1rem 2.2rem}

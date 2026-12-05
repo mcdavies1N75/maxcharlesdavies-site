@@ -83,7 +83,7 @@ em,i{font-style:italic}
 .hero h1{font-size:var(--step-3);font-weight:400;letter-spacing:-.01em}
 .hero h1 span{display:block;font-family:var(--font-body);font-size:var(--step--1);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;font-weight:500}
 .thesis{font-family:var(--font-display);font-style:italic;font-size:var(--step-1);max-width:34ch;margin:1.2rem 0 0;line-height:1.35}
-.stave-block{margin-top:clamp(2rem,4vw,3rem)}
+.stave-block{margin:clamp(2rem,4vw,3rem) 0 clamp(2rem,4vw,3rem)}
 .stave{width:100%;height:auto;display:block;color:var(--ink)}
 .stave .line{stroke:var(--ink);stroke-width:1}
 .stave .bar{stroke:var(--ink);stroke-width:1.2}
@@ -101,7 +101,8 @@ em,i{font-style:italic}
 .stave .note.on .head{stroke:var(--accent);fill:var(--accent)}
 .stave .note.on .lbl{fill:var(--accent)}
 @media (prefers-reduced-motion: no-preference){
-  #stave .note{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 45ms + 150ms)}
+  #stave:not(.in) .note{opacity:0}
+  #stave.in .note{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 45ms + 150ms)}
   @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 }
 .upcoming{border-left:3px solid var(--accent);background:rgba(42,79,134,.06);padding:1.1rem 1.4rem 1.2rem;margin:0 0 2.25rem;border-radius:0 6px 6px 0}
@@ -219,6 +220,32 @@ a.w:hover{color:var(--accent);text-decoration:underline}
 .work .ph li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.75rem}
 .work .ph .dt{font-variant-numeric:tabular-nums;color:var(--muted)}
 .work.flash summary{background:var(--accent-soft)}
+.player{display:grid;gap:.5rem}
+.facade{font:inherit;font-size:var(--step--1);font-weight:500;display:inline-flex;align-items:center;gap:.5rem;color:var(--paper);background:var(--accent);border:0;border-radius:999px;padding:.45rem 1rem;cursor:pointer;justify-self:start}
+.facade:hover{background:var(--ink)}
+.facade svg{width:.75em;height:.75em;fill:currentColor}
+.player iframe{width:100%;border:0;border-radius:6px;background:var(--accent-soft)}
+.player iframe.video{aspect-ratio:16/9;height:auto}
+.player .via{font-size:.78rem;color:var(--muted)}
+.enq{display:flex;flex-wrap:wrap;gap:.5rem;font-size:var(--step--1)}
+.enq a{text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:.2rem .75rem;color:var(--ink)}
+.enq a:hover{border-color:var(--accent);color:var(--accent)}
+.listen-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
+@media (min-width:760px){.listen-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 2.5rem}}
+.lcard{display:grid;gap:.6rem;align-content:start;padding:1.25rem 0 0;border-top:1px solid var(--rule)}
+.lcard h3{margin:0;font-family:var(--font-body);font-style:italic;font-weight:400;font-size:1.25rem}
+.lcard h3 a{text-decoration:none;color:var(--ink)}
+.lcard h3 a:hover{color:var(--accent)}
+.lcard .meta{font-size:var(--step--1);color:var(--muted);margin:0}
+.lcard p.d{margin:0}
+.lcard .cat{font-size:var(--step--1);letter-spacing:.08em;text-transform:uppercase;font-weight:600;text-decoration:none;color:var(--accent)}
+.lcard .cat:hover{text-decoration:underline}
+.lcard .norec{font-size:var(--step--1);color:var(--muted);margin:0;font-style:italic}
+.listen-intro{max-width:40rem;margin:0 0 1.5rem}
+.routes{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:2.25rem;font-size:var(--step--1)}
+.routes span{margin-right:.4rem;color:var(--muted)}
+.routes a{text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:.3rem .85rem}
+.routes a:hover{border-color:var(--ink)}
 @media (max-width:640px){
   .work summary{grid-template-columns:3.4rem minmax(0,1fr) auto;gap:.6rem}
   .work .badges .badge{display:none}
@@ -269,12 +296,14 @@ body{padding-bottom:4.5rem}
 .back-simple{margin:1.5rem 0 0;font-size:var(--step--1)}
 .intro{font-family:var(--font-display);font-style:italic;font-size:var(--step-1);max-width:40ch;margin:0 0 1rem;line-height:1.35}
 </style>
+<script data-goatcounter="https://maxcharlesdavies.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html">Max Charles Davies</a>
     <nav aria-label="Sections">
+      <a href="index.html#listen">Listen</a>
       <a href="index.html#about">About</a>
       <a href="index.html#research">Research</a>
       
@@ -317,7 +346,7 @@ body{padding-bottom:4.5rem}
 
 </main>
 <a class="float-back" id="cta" href="index.html"><span aria-hidden="true">←</span> Back to my music</a>
-<footer><div class="wrap">© 2026 Max Charles Davies · This site doesn't use cookies or tracking.</div></footer>
+<footer><div class="wrap">© 2026 Max Charles Davies · This site doesn't use cookies. Visits are counted anonymously with GoatCounter, which stores no personal data. Recordings load from SoundCloud, YouTube, Vimeo or Spotify only when you press play.</div></footer>
 <script>
 /* ---------- Name to music (Max's method) ---------- */
 const NameMusic = (function(){
@@ -473,6 +502,13 @@ const NameMusic = (function(){
   return {MAP, PITCHES, I_OPTS, pretty, words, analyse, draw, play};
 })();
 
+/* Reveal the name stave when it scrolls into view */
+(function(){
+  const s = document.getElementById('stave'); if (!s) return;
+  if (!('IntersectionObserver' in window)) { s.classList.add('in'); return; }
+  const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { s.classList.add('in'); o.disconnect(); } }, {threshold: .4});
+  o.observe(s);
+})();
 
 /* Visitor's name */
 (function(){

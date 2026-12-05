@@ -30,7 +30,7 @@ perf=f'''  <section id="performances" style="border-bottom:0">
 '''
 ext_js=cut(t,'/* ---------- Links to other','/* ---------- Name to music')
 up_js=cut(t,'/* ---------- Coming up','/* ---------- Links to other').replace('__UPCOMING__',open('upcoming.json').read().strip())
-cat_js=cut(t,'/* ---------- Works catalogue','</script>')
+cat_js=cut(t,'/* ---------- Recordings and enquiries','</script>')
 perf_js=r'''/* ---------- Every performance ---------- */
 (function(){
   const box = document.getElementById('allperf'); if (!box) return;
