@@ -84,6 +84,8 @@ em,i{font-style:italic}
 .hero h1 span{display:block;font-family:var(--font-body);font-size:var(--step--1);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;font-weight:500}
 .thesis{font-family:var(--font-display);font-style:italic;font-size:var(--step-1);max-width:34ch;margin:1.2rem 0 0;line-height:1.35}
 .stave-block{margin:clamp(2rem,4vw,3rem) 0 clamp(2rem,4vw,3rem)}
+.thread .stave-block{margin:.4rem 0;padding:1rem 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.thread .stave-caption{font-size:var(--step--1)}
 .stave{width:100%;height:auto;display:block;color:var(--ink)}
 .stave .line{stroke:var(--ink);stroke-width:1}
 .stave .bar{stroke:var(--ink);stroke-width:1.2}
@@ -374,15 +376,6 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:var(--step--1)}
     <div class="wrap">
       <div class="sec-head"><span class="kicker">Research through composition</span><h2>Four threads run through my work</h2></div>
       <p class="research-intro">These threads began in my Masters and doctoral research at Cardiff University, which asked how pre-composed processes and intuitive, improvised choices could work together. That question still drives my work.</p>
-      <div class="stave-block">
-        <svg class="stave" id="stave" role="img" aria-labelledby="stave-title" viewBox="0 0 1000 170" preserveAspectRatio="xMinYMid meet">
-          <title id="stave-title">The letters of Max Charles Davies mapped to notes on a treble stave: E A F-sharp; C B A D A E E-flat; D A E B E E-flat.</title>
-        </svg>
-        <div class="stave-caption">
-          <button class="btn" id="play" type="button" aria-describedby="stave-title"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg><span>Play my name</span></button>
-          <span>The letters of my name, mapped to musical pitches. Many of my pieces begin this way, with words connected to the piece turned into notes and developed from there.<a class="name-cta" href="#your-name">See how it works, and try it with your name <span aria-hidden="true">→</span></a></span>
-        </div>
-      </div>
 
       <figure class="photo">
         <img src="img/during-1600.jpg" srcset="img/during-800.jpg 800w, img/during-1600.jpg 1600w" sizes="(max-width: 1120px) 100vw, 1040px" width="1600" height="720" alt="Max Charles Davies playing a white grand piano with a painted landscape projected onto its lid, surrounded by an orchestra and conductor in a darkened hall" loading="lazy">
@@ -393,6 +386,15 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:var(--step--1)}
           <span class="num" aria-hidden="true">i</span>
           <h3>Mined material</h3>
           <p>Many of my pieces grow from something outside music, such as a name, a poem or the story of a place. I translate it into notes and let its own properties suggest harmonies, melodies and forms. A single source can go on giving: material from one piece often becomes the seed of the next.</p>
+          <div class="stave-block">
+            <svg class="stave" id="stave" role="img" aria-labelledby="stave-title" viewBox="0 0 1000 170" preserveAspectRatio="xMinYMid meet">
+              <title id="stave-title">The letters of Max Charles Davies mapped to notes on a treble stave: E A F-sharp; C B A D A E E-flat; D A E B E E-flat.</title>
+            </svg>
+            <div class="stave-caption">
+              <button class="btn" id="play" type="button" aria-describedby="stave-title"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg><span>Play my name</span></button>
+              <span>For example, the letters of my name, mapped to musical pitches. <a class="name-cta" href="#your-name">See how it works, and try it with your name <span aria-hidden="true">→</span></a></span>
+            </div>
+          </div>
           <p class="roots">It began with <a href="#w3-years" data-work>3 Years</a> (2009), whose pitches come entirely from the name of its dedicatee, Judith Weir. At the time this was an exception; it has since become central.</p>
           <ul>
             <li><a href="#wvignettes" data-work>Vignettes</a><span>2026</span></li>
