@@ -812,8 +812,10 @@ const CONTACT = 'maxcharlesdavies@gmail.com';
 const MEDIA = (function(){
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   // An embeddable player for a recording link, or null if the site can't be embedded.
-  function embed(url){
+  function embed(url, sc){
     let m;
+    // Private SoundCloud tracks need the track number and secret token from SoundCloud's embed code.
+    if (sc) return {src: `https://w.soundcloud.com/player/?url=${encodeURIComponent('https://api.soundcloud.com/tracks/' + sc)}&auto_play=true&visual=false&show_comments=false&color=%23284b7f`, h: 166, via: 'SoundCloud'};
     if ((m = url.match(/youtu\.be\/([\w-]{6,})/) || url.match(/youtube\.com\/watch\?v=([\w-]{6,})/)))
       return {src: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1`, video: true, via: 'YouTube'};
     if ((m = url.match(/vimeo\.com\/(\d+)(#t=\d+s)?/)))
@@ -826,7 +828,7 @@ const MEDIA = (function(){
   }
   // The first playable recording of a work, as a button that loads the player only when pressed.
   function player(w){
-    const m = w.media.map(x => ({x, e: embed(x.url)})).find(o => o.e);
+    const m = w.media.map(x => ({x, e: embed(x.url, x.sc)})).find(o => o.e);
     if (!m) return '';
     return `<div class="player" data-src="${esc(m.e.src)}" data-h="${m.e.h || ''}" data-video="${m.e.video ? 1 : ''}" data-title="${esc(w.title)}"><button type="button" class="facade"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>Listen to <i>${esc(w.title)}</i></button><span class="via">Plays from ${m.e.via}</span></div>`;
   }
