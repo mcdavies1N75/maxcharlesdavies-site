@@ -244,10 +244,13 @@ a.w:hover{color:var(--accent);text-decoration:underline}
 .lcard p.d{margin:0}
 .lcard .cat{font-size:var(--step--1);letter-spacing:.08em;text-transform:uppercase;font-weight:600;text-decoration:none;color:var(--accent)}
 .lcard .cat:hover{text-decoration:underline}
-.lvl{display:flex;align-items:center;gap:.6rem;font-size:var(--step--1);color:var(--ink);margin:0}
-.lvl .bars{display:inline-flex;gap:3px;flex:none}
-.lvl .bars i{display:block;width:6px;height:14px;border-radius:1px;background:var(--rule)}
+.lvl{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;font-size:var(--step--1);color:var(--ink);margin:0}
+.lvl .lab{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lvl .track{display:inline-flex;flex-direction:column;gap:.15rem;width:11rem;max-width:100%}
+.lvl .bars{display:flex;gap:2px}
+.lvl .bars i{display:block;flex:1;height:6px;border-radius:3px;background:var(--rule)}
 .lvl .bars i.on{background:var(--accent)}
+.lvl .ends{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);line-height:1.2}
 .lvl b{font-weight:600}
 .pby{font-size:var(--step--1);color:var(--ink);margin:0;font-weight:500}
 .lcard .norec{font-size:var(--step--1);color:var(--muted);margin:0;font-style:italic}
@@ -860,7 +863,7 @@ const MEDIA = (function(){
     if (Array.isArray(w.level)) {
       const [lo, hi] = w.level;
       const name = lo === hi ? LN[lo] : LN[lo] + ' to ' + LN[hi].toLowerCase();
-      lv = `<p class="lvl" title="Difficulty: ${name} (level ${lo === hi ? lo : lo + '–' + hi} of 4)"><span class="bars" aria-hidden="true">${[1,2,3,4].map(n => `<i${n >= lo && n <= hi ? ' class="on"' : ''}></i>`).join('')}</span><span>${lo === hi ? 'For ' + WHO[lo] + ' and professionals' : 'From ' + WHO[lo] + ' to professionals'}${w.levelNote ? '; ' + esc(w.levelNote) : ''}</span></p>`;
+      lv = `<p class="lvl" title="Who can play this: ${name} (level ${lo === hi ? lo : lo + '–' + hi} of 4)"><span class="lab">Who can play this?</span><span class="track"><span class="bars" aria-hidden="true">${[1,2,3,4].map(n => `<i${n >= lo && n <= hi ? ' class="on"' : ''}></i>`).join('')}</span><span class="ends" aria-hidden="true"><span>beginners</span><span>professionals</span></span></span><span>${lo === hi ? 'For ' + WHO[lo] + ' and professionals' : 'From ' + WHO[lo] + ' to professionals'}${w.levelNote ? '; ' + esc(w.levelNote) : ''}</span></p>`;
     }
     if (w.performedBy) lv = `<p class="pby">Performed by ${esc(w.performedBy)}</p>` + lv;
     return `
