@@ -793,7 +793,9 @@ const MEDIA = (function(){
   }
   function enquiry(w){
     const s = t => encodeURIComponent(t);
-    return `<div class="enq"><a href="mailto:${CONTACT}?subject=${s('Perusal score request: ' + w.title)}&body=${s('Hello Max,\n\nI would like to see the score of ' + w.title + '.\n\nName:\nEnsemble or organisation:\n\nThank you.')}">Request a perusal score</a><a href="mailto:${CONTACT}?subject=${s('Performing ' + w.title)}&body=${s('Hello Max,\n\nI am interested in performing ' + w.title + '.\n\nName:\nEnsemble or organisation:\nPossible date and venue:\n\nThank you.')}">Ask about performing it</a></div>`;
+    const req = 'Hello Max,\n\nI am interested in ' + w.title + '.\n\nI would like (please delete as appropriate): a perusal score / performance copies\n\nName:\nEnsemble or organisation:\nPossible date and venue (if known):\n\nThank you.';
+    const tell = 'Hello Max,\n\nWe are performing ' + w.title + '.\n\nDate:\nVenue and town:\nEnsemble / choir:\nConductor:\nNumber of performers (optional):\n\nAre you happy for Max to list this performance on his website? (yes / no)\n\nThank you.';
+    return `<div class="enq"><a href="mailto:${CONTACT}?subject=${s('Score request: ' + w.title)}&body=${s(req)}">Request a score</a><a href="mailto:${CONTACT}?subject=${s('Performance of ' + w.title)}&body=${s(tell)}">Tell me about a performance</a></div>`;
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('.facade'); if (!b) return;
