@@ -107,6 +107,14 @@ em,i{font-style:italic}
   #stave.in .note{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 45ms + 150ms)}
   @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 }
+.news{margin:1.6rem 0 0;padding:.9rem 1.2rem 1rem;border-left:3px solid var(--accent);background:rgba(42,79,134,.06);border-radius:0 6px 6px 0}
+.news h2{font-family:var(--font-body,inherit);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 .5rem;font-weight:600}
+.news ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.news li{display:grid;grid-template-columns:6.2rem 1fr;gap:.2rem 1rem;font-size:var(--step--1);line-height:1.45}
+.news .dt{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.news a{font-style:italic;color:var(--ink)}
+.news .tx{color:var(--muted)}
+@media (max-width:520px){.news li{grid-template-columns:1fr}.news .dt{font-size:.8em}}
 .upcoming{border-left:3px solid var(--accent);background:rgba(42,79,134,.06);padding:1.1rem 1.4rem 1.2rem;margin:0 0 2.25rem;border-radius:0 6px 6px 0}
 .upcoming h3{font-size:var(--step-1);margin:0 0 .6rem}
 .upcoming ul{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
@@ -318,6 +326,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:var(--step--1)}
     <div class="wrap">
       <h1><span>Composer</span>Max Charles Davies</h1>
       <p class="thesis">Making music from material already present in things: in names, words, places and texts.</p>
+      <div class="news" hidden></div>
 
       <figure class="photo">
         <img src="img/before-1600.jpg" srcset="img/before-800.jpg 800w, img/before-1600.jpg 1510w" sizes="(max-width: 1120px) 100vw, 1040px" width="1510" height="690" alt="Max Charles Davies standing in front of an orchestra beside a white grand piano with a laptop on it, smiling towards the audience" fetchpriority="high">
@@ -561,6 +570,18 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:var(--step--1)}
 const WORKS = __WORKS__;
 
 /* ---------- Coming up: shown until each date passes, then added to the performance history ---------- */
+
+/* ---------- New on the site ---------- */
+(function(){
+  const NEWS = __NEWS__;
+  const cut = new Date(Date.now() - 92*864e5).toISOString().slice(0,10);
+  const items = NEWS.filter(n => n.date >= cut).sort((a,b) => b.date.localeCompare(a.date)).slice(0,4);
+  const box = document.querySelector('.news'); if (!box || !items.length) return;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+  box.innerHTML = '<h2>New on the site</h2><ul>' + items.map(n => `<li><span class="dt">${fmt(n.date)}</span><span>${n.work ? `<a href="#${n.work}" data-work>${esc(n.title)}</a>` : esc(n.title)} <span class="tx">· ${esc(n.text)}</span></span></li>`).join('') + '</ul>';
+  box.hidden = false;
+})();
 const UPCOMING = __UPCOMING__;
 (function(){
   const d = new Date(), pad = n => String(n).padStart(2, '0');

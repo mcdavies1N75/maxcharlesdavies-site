@@ -29,7 +29,7 @@ perf=f'''  <section id="performances" style="border-bottom:0">
   </section>
 '''
 ext_js=cut(t,'/* ---------- Links to other','/* ---------- Name to music')
-up_js=cut(t,'/* ---------- Coming up','/* ---------- Links to other').replace('__UPCOMING__',open('upcoming.json').read().strip())
+up_js=cut(t,'/* ---------- Coming up','/* ---------- Links to other').replace('__UPCOMING__',open('upcoming.json').read().strip()).replace('__NEWS__',open('news.json').read().strip())
 cat_js=cut(t,'/* ---------- Recordings and enquiries','</script>')
 perf_js=r'''/* ---------- Every performance ---------- */
 (function(){
