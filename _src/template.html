@@ -911,7 +911,7 @@ const MEDIA = (function(){
           ${w.desc ? `<p>${esc(w.desc)}</p>` : ''}
           ${w.forces.length ? `<ul class="forces">${w.forces.map((f, i) => `<li>${esc(f)}${w.plain && w.plain[i] ? `<span class="plain">${esc(w.plain[i])}</span>` : ''}</li>`).join('')}</ul>` : ''}
           ${MEDIA.player(w)}
-          ${(w.media.length || w.phd) ? `<div class="listen">${w.media.map(m => `<a href="${esc(m.url)}" rel="noopener">${esc(m.label)}</a>`).join('')}${w.phd ? `<a href="docs/phd-portfolio.pdf#page=${w.phd}">Score (doctoral portfolio)</a>` : ''}</div>` : ''}
+          ${(w.media.length || w.phd || w.score) ? `<div class="listen">${w.media.map(m => `<a href="${esc(m.url)}" rel="noopener">${esc(m.label)}</a>`).join('')}${w.phd ? `<a href="docs/phd-portfolio.pdf#page=${w.phd}">Score (doctoral portfolio)</a>` : ''}${w.score ? `<a href="${esc(w.score)}">Perusal score (PDF)</a>` : ''}</div>` : ''}
           ${MEDIA.enquiry(w)}
           ${w.perfs.length ? `<div class="ph"><h4>Performances</h4><ul>${w.perfs.map(p => `<li><span class="dt">${esc(p.date)}</span><span>${esc(p.text)}${srcLinks(p)}</span></li>`).join('')}</ul></div>` : ''}
         </div>
